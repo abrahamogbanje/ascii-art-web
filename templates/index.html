@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ASCII-Art-web</title>
+</head>
+<body> 
+    <p><h1>ASCII-Art-Web</h1></p>
+    
+    <!-- ASCII Art Generator Submission Form -->
+    <form action="/ascii-art" method="POST">
+    <div>
+        <!-- Retains the previously typed text via Go template data -->
+        <textarea name="text" placeholder="Enter text">{{.Text}}</textarea>
+    </div>
+    <fieldset>
+        <div>
+            <legend>Allowed Banners:</legend>
+            <!-- Banner Style Radio Options -->
+            <div>
+                <input type="radio" name="banner" value="shadow" id="shadow">
+                <label for="shadow">Shadow</label>
+            </div>
+            <div>
+                <input type="radio" name="banner" value="standard" id="standard">
+                <label for="standard">Standard</label>
+            </div>
+            <div>
+                <input type="radio" name="banner" value="thinkertoy" id="thinkertoy">
+                <label for="thinkertoy">Thinkertoy</label>
+            </div>
+        </div>
+    </fieldset>
+        <button type="submit">Generate</button>
+    </form>
+    
+    <!-- Preformatted block to properly render the multiline output -->
+    <pre>{{.Result}}</pre>
+
+</body>
+</html>
